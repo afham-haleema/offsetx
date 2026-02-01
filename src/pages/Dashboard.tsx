@@ -3,6 +3,7 @@ import { MetricCard } from "@/components/dashboard/MetricCard";
 import { MetricsChart } from "@/components/dashboard/MetricsChart";
 import { ImpactStory } from "@/components/dashboard/ImpactStory";
 
+const CARBON_CREDIT_VALUE_USD = 5;
 const metrics = [
   {
     title: "CO₂ Absorbed",
@@ -11,6 +12,7 @@ const metrics = [
     icon: <Cloud className="h-6 w-6" />,
     trend: 12.5,
     tooltip: "Total carbon dioxide captured through algae photosynthesis since project inception.",
+    financial: `$${(2774 * CARBON_CREDIT_VALUE_USD).toLocaleString()} (~${Math.round(2774/100)} carbon credits)`
   },
   {
     title: "Algae Harvested",

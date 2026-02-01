@@ -14,6 +14,7 @@ interface MetricCardProps {
   icon: ReactNode;
   trend?: number;
   tooltip?: string;
+  financial?: string;
   delay?: number;
 }
 
@@ -24,6 +25,7 @@ export function MetricCard({
   icon,
   trend,
   tooltip,
+  financial,
   delay = 0,
 }: MetricCardProps) {
   const [displayValue, setDisplayValue] = useState(0);
@@ -59,7 +61,7 @@ export function MetricCard({
     <div
       className={cn(
         "metric-card group relative overflow-hidden",
-        isVisible ? "animate-fade-in-up" : "opacity-0"
+        isVisible ? "animate-fade-in-up" : "opacity-0",
       )}
       style={{ animationDelay: `${delay}ms` }}
     >
@@ -95,11 +97,17 @@ export function MetricCard({
           <span className="text-foreground/60 mb-1">{unit}</span>
         </div>
 
+        {financial && (
+          <div className="text text-primary mt-1 font-semibold">
+            {financial}
+          </div>
+        )}
+
         {trend !== undefined && (
           <div
             className={cn(
               "flex items-center gap-1 mt-3 text-sm font-medium",
-              trend >= 0 ? "text-green-400" : "text-red-400"
+              trend >= 0 ? "text-green-400" : "text-red-400",
             )}
           >
             {trend >= 0 ? (

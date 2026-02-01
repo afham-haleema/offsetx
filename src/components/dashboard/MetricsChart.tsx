@@ -21,7 +21,10 @@ const data = [
 
 export function MetricsChart() {
   return (
-    <div className="glass-card rounded-2xl p-6 animate-fade-in" style={{ animationDelay: "400ms" }}>
+    <div
+      className="glass-card rounded-2xl p-6 animate-fade-in"
+      style={{ animationDelay: "400ms" }}
+    >
       <div className="flex items-center justify-between mb-6">
         <div>
           <h3 className="text-lg font-semibold text-foreground">
@@ -40,19 +43,54 @@ export function MetricsChart() {
             <div className="h-2 w-2 rounded-full bg-green-400" />
             <span className="text-foreground/70">Algae Harvested</span>
           </div>
+          <div className="flex items-center gap-2">
+            <div className="h-2 w-2 rounded-full bg-yellow-400" />
+            <span className="text-foreground/70">Financial Value</span>
+          </div>
         </div>
       </div>
 
       <ResponsiveContainer width="100%" height={300}>
-        <AreaChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+        <AreaChart
+          data={data}
+          margin={{ top: 10, right: 10, left: 0, bottom: 0 }}
+        >
           <defs>
             <linearGradient id="colorCo2" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="hsl(52, 71%, 63%)" stopOpacity={0.4} />
-              <stop offset="95%" stopColor="hsl(52, 71%, 63%)" stopOpacity={0} />
+              <stop
+                offset="5%"
+                stopColor="hsl(52, 71%, 63%)"
+                stopOpacity={0.4}
+              />
+              <stop
+                offset="95%"
+                stopColor="hsl(52, 71%, 63%)"
+                stopOpacity={0}
+              />
             </linearGradient>
             <linearGradient id="colorAlgae" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="5%" stopColor="hsl(152, 50%, 50%)" stopOpacity={0.4} />
-              <stop offset="95%" stopColor="hsl(152, 50%, 50%)" stopOpacity={0} />
+              <stop
+                offset="5%"
+                stopColor="hsl(152, 50%, 50%)"
+                stopOpacity={0.4}
+              />
+              <stop
+                offset="95%"
+                stopColor="hsl(152, 50%, 50%)"
+                stopOpacity={0}
+              />
+            </linearGradient>
+            <linearGradient id="colorFinancial" x1="0" y1="0" x2="0" y2="1">
+              <stop
+                offset="5%"
+                stopColor="hsl(35, 85%, 60%)"
+                stopOpacity={0.4}
+              />
+              <stop
+                offset="95%"
+                stopColor="hsl(35, 85%, 60%)"
+                stopOpacity={0}
+              />
             </linearGradient>
           </defs>
           <CartesianGrid
@@ -99,6 +137,15 @@ export function MetricsChart() {
             fillOpacity={1}
             fill="url(#colorAlgae)"
             name="Algae (kg)"
+          />
+          <Area
+            type="monotone"
+            dataKey="financial"
+            stroke="hsl(35, 85%, 60%)"
+            strokeWidth={2}
+            fillOpacity={1}
+            fill="url(#colorFinancial)"
+            name="Financial Value (USD)"
           />
         </AreaChart>
       </ResponsiveContainer>
